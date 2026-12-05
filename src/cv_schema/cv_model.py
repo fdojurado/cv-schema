@@ -42,7 +42,7 @@ class CVModel(BaseModel):
     social: Social
     research: Research
     google_scholar_author: GoogleScholarAuthor
-    security: Security
+    security: Security | None = None  # optional: the PGP key was removed from the CV
 
     long_intro: str
     short_intro: str
