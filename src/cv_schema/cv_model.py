@@ -1,3 +1,5 @@
+from typing import Optional
+
 from pydantic import BaseModel, Field, ConfigDict
 
 from cv_schema.education import Education
@@ -5,6 +7,7 @@ from cv_schema.experience import Experience
 from cv_schema.teaching import Teaching
 from cv_schema.personal import Personal
 from cv_schema.google_scholar_author import GoogleScholarAuthor
+from cv_schema.openalex import OpenAlexAuthor
 from cv_schema.publication import Publication
 from cv_schema.affiliation import Affiliation
 from cv_schema.institution import Institution
@@ -42,6 +45,8 @@ class CVModel(BaseModel):
     social: Social
     research: Research
     google_scholar_author: GoogleScholarAuthor
+    # Optional so CVs built before OpenAlex support still validate.
+    openalex: Optional[OpenAlexAuthor] = None
     security: Security | None = None  # optional: the PGP key was removed from the CV
 
     long_intro: str
